@@ -7,9 +7,13 @@ import os
 
 LINE = "Bitcoin: 450 coins a day, a 21 million cap, and a quantum headline just cut it 30% this week; the panic is the discount, not the verdict."
 
+# Length gate from the competition rules: the entry must be one line of 1-140 chars.
+MIN_LEN = 1
+MAX_LEN = 140
+
 def main():
-    if not 1 <= len(LINE) <= 140:
-        raise SystemExit(f"line is {len(LINE)} chars, gate wants 1-140")
+    if not MIN_LEN <= len(LINE) <= MAX_LEN:
+        raise SystemExit(f"line is {len(LINE)} chars, gate wants {MIN_LEN}-{MAX_LEN}")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
